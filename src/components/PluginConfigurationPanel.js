@@ -1,6 +1,4 @@
 import React, { useState } from 'react'
-import { Card, CardHeader, CardBody, Input, Table, Row, Col, Form, FormGroup, Label, FormText, ButtonToolbar } from 'reactstrap'
-import { Button } from 'reactstrap'
 import Chart from './Chart'
 
 
@@ -38,6 +36,7 @@ export default (props) => {
 const labelStyle = {
   lineHeight: '36px'
 }
+
 const Calibration = (props) => {
   const [path, setPath] = useState(props.path)
   const [sourceRef, setSourceRef] = useState(props.sourceRef)
@@ -45,12 +44,12 @@ const Calibration = (props) => {
   const [mappings, setMappings] = useState(props.mappings)
 
   return (
-    <Card>
-      <CardHeader>#{props.i + 1}</CardHeader>
-      <CardBody>
-        <Form>
-          <Row>
-            <Col md="6">
+    <div className="card">
+      <div className="card-header">#{props.i + 1}</div>
+      <div className="card-body">
+        <form>
+          <div className="row">
+            <div className="col-md-6">
               <FormField
                 fieldName='path'
                 label='Path'
@@ -70,14 +69,14 @@ const Calibration = (props) => {
                 setter={setPeriod}
                 text='If data is periodic, like direction.' />
 
-              <FormGroup row>
-                <Col md='2'>
-                </Col>
-                <Col xs='12' md='6'>
-                  <ButtonToolbar style={{ justifyContent: 'space-between' }}>
-                    <Button
-                      size='sm'
-                      color='primary'
+              <div className="form-group row">
+                <div className="col-md-2">
+                </div>
+                <div className="col-12 col-md-6">
+                  <div className="btn-toolbar" style={{ justifyContent: 'space-between' }}>
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-primary"
                       onClick={(e) => {
                         e.preventDefault()
                         props.save({
@@ -89,91 +88,95 @@ const Calibration = (props) => {
                       }}
                     >
                       <i className='fa fa-save' /> Save
-                    </Button>
-                    <Button
-                      size='sm'
-                      color='danger'
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-danger"
                       onClick={(e) => {
                         e.preventDefault()
                         props.delete()
                       }}>
                       <i className='fa fa-ban' /> Delete
-                    </Button>
-                  </ButtonToolbar>
-                </Col>
-              </FormGroup>
+                    </button>
+                  </div>
+                </div>
+              </div>
 
-            </Col>
-            <Col>
+            </div>
+            <div className="col">
               <Chart values={mappings} width={300} height={200} />
               <ValuesTable mappings={mappings} setMappings={setMappings} />
-            </Col>
-          </Row>
-        </Form>
-      </CardBody>
-    </Card>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
   )
 }
 
 const FormField = ({ fieldName, label, value, setter, text }) => (
-  <FormGroup row>
-    <Col md='2'>
-      <Label style={labelStyle} htmlFor={fieldName}>{label}</Label>
-    </Col>
-    <Col xs='12' md='6'>
-      <Input
+  <div className="form-group row">
+    <div className="col-md-2">
+      <label style={labelStyle} htmlFor={fieldName}>{label}</label>
+    </div>
+    <div className="col-12 col-md-6">
+      <input
         type='text'
+        className="form-control"
         name={fieldName}
         onChange={e => setter(e.target.value)}
         value={value}
       />
-      <FormText color='muted'>{text}</FormText>
-    </Col>
-  </FormGroup>
+      <small className="form-text text-muted">{text}</small>
+    </div>
+  </div>
 )
 
 const ValuesTable = ({ mappings, setMappings }) => {
   const mappingsWithExtra = [...mappings]
   mappingsWithExtra.push({ in: '', out: '' })
   return (
-    <Table responsive bordered>
-      <thead>
-        <tr>
-          <td>Input</td>
-          <td>Output</td>
-          <td>Difference</td>
-          <td>Delete row</td>
-        </tr>
-      </thead>
-      <tbody>
-        {mappingsWithExtra.map((mapping, i) =>
-          <Mapping
-            key={i}
-            setMapping={
-              (mapping) => {
-                const newMappings = [...mappings]
-                newMappings[i] = mapping
-                setMappings(newMappings)
+    <div className="table-responsive">
+      <table className="table table-bordered">
+        <thead>
+          <tr>
+            <td>Input</td>
+            <td>Output</td>
+            <td>Difference</td>
+            <td>Delete row</td>
+          </tr>
+        </thead>
+        <tbody>
+          {mappingsWithExtra.map((mapping, i) =>
+            <Mapping
+              key={i}
+              setMapping={
+                (mapping) => {
+                  const newMappings = [...mappings]
+                  newMappings[i] = mapping
+                  setMappings(newMappings)
+                }
               }
-            }
-            deleteMapping={() => {
-              const newMappings = [...mappings]
-              newMappings.splice(i, 1)
-              setMappings(newMappings)
-            }}
-            canDelete={i < mappings.length}
-            {...mapping}
-          />)}
-      </tbody>
-    </Table>
+              deleteMapping={() => {
+                const newMappings = [...mappings]
+                newMappings.splice(i, 1)
+                setMappings(newMappings)
+              }}
+              canDelete={i < mappings.length}
+              {...mapping}
+            />)}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
 const Mapping = (props) => (
   <tr style={{ lineHeight: '0px' }}>
     <td style={{ padding: '0px' }}>
-      <Input
+      <input
         type='number'
+        className="form-control"
         name='in'
         onChange={
           (e) => { props.setMapping({ in: Number(e.target.value), out: props.out }) }
@@ -182,8 +185,9 @@ const Mapping = (props) => (
       />
     </td>
     <td style={{ padding: '0px' }}>
-      <Input
+      <input
         type='number'
+        className="form-control"
         name='out'
         onChange={
           (e) => { props.setMapping({ in: props.in, out: Number(e.target.value) }) }
@@ -192,8 +196,9 @@ const Mapping = (props) => (
       />
     </td>
     <td style={{ padding: '0px' }}>
-      <Input
+      <input
         type='number'
+        className="form-control"
         name='diff'
         value={props.out - props.in}
         disabled={true}

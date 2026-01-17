@@ -4,7 +4,6 @@ const path = require('path');
 const { ModuleFederationPlugin } = require('webpack').container;
 const { WatchIgnorePlugin } = require('webpack')
 
-require('@signalk/server-admin-ui-dependencies')
 
 const packageJson = require('./package')
 
@@ -51,7 +50,18 @@ module.exports = {
       exposes: {
         './PluginConfigurationPanel': './src/components/PluginConfigurationPanel',
       },
-      shared: [{ react: { singleton: true } }],
+      shared: {
+        react: {
+          singleton: true,
+          requiredVersion: '>=16.8.0',
+          strictVersion: false
+        },
+        'react-dom': {
+          singleton: true,
+          requiredVersion: '>=16.8.0',
+          strictVersion: false
+        }
+      },
     }),
     new WatchIgnorePlugin({
       paths: [path.resolve(__dirname, 'public/')]
